@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ZHY 的个人作品集，收录衡策、立体几何课堂和共享任务清单。">
+<title>ZHY · 个人作品集</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050508'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='12' font-weight='bold' fill='%23c0adff'%3EZHY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="scene" aria-label="三维作品画廊"></canvas>
+  <button id="fallback" hidden><img alt=""></button>
+  <section id="caption" aria-live="polite">
+    <div class="meta"><b id="counter"></b><span id="role"></span><span id="year"></span></div>
+    <h1><button id="title"></button></h1>
+  </section>
+  <div id="meter" aria-label="选择作品"></div>
+  <div id="hint"><i></i><span>滚动浏览</span></div>
+  <div id="tip" hidden>查看项目</div>
+  <div id="empty" hidden><h1></h1><p>作品整理中</p></div>
+</main>
+<header>
+  <button id="brand" aria-label="返回首页"><strong></strong></button>
+  <nav>
+    <button data-page="works">作品</button>
+    <button data-page="index">目录</button>
+    <button data-page="about">个人</button>
+    <button data-page="contact">联系</button>
+  </nav>
+  <button id="theme" aria-label="切换明暗主题"><i></i></button>
+</header>
+<section id="panel" hidden>
+  <button id="close" aria-label="关闭">×</button>
+  <section id="index" hidden><h2>Index</h2><div id="list"></div></section>
+  <section id="detail" hidden>
+    <figure id="project-gallery" aria-label="作品图集">
+      <div id="media"><img alt="" draggable="false"></div>
+      <div id="photo-controls">
+        <button id="photo-prev" aria-label="上一张图片">‹</button>
+        <output id="photo-count" aria-live="polite"></output>
+        <button id="photo-next" aria-label="下一张图片">›</button>
+      </div>
+      <figcaption id="photo-caption" aria-live="polite"></figcaption>
+    </figure>
+    <article id="copy"></article>
+    <div class="steps"><button id="prev">上一件</button><button id="next">下一件</button></div>
+  </section>
+  <section id="about" hidden>
+    <article id="personal-intro">
+      <h2>个人</h2><strong></strong><p></p><small></small><button id="talk">联系我</button>
+    </article>
+    <section id="personal-notes" aria-labelledby="notes-heading">
+      <h3 id="notes-heading">随笔</h3>
+      <div id="entries"></div>
+    </section>
+  </section>
+  <article id="contact" hidden><h2>Contact</h2><div id="links"></div></article>
+</section>
+<dialog id="demo-viewer" aria-labelledby="demo-title">
+  <div class="demo-toolbar">
+    <button id="demo-back" type="button">‹ 返回作品详情</button>
+    <span id="demo-title"></span>
+  </div>
+  <iframe title="项目体验" sandbox="allow-scripts" allow="fullscreen"></iframe>
+</dialog>
+<script src="content.js"></script>
+
+<script type="module" src="main.js"></script>
+<a href="demo.html" style="position:fixed;bottom:14px;right:15px;z-index:8;background:#18332f;color:white;border-radius:22px;padding:8px 14px;font:13px system-ui">轻量体验</a></body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>衡策 · 量化实验室</title><link rel="stylesheet" href="./screen.css"><script defer src="./risk-view.js"></script><script defer src="./market-source.js"></script><script defer src="./browser-api.js"></script><script defer src="./example.js"></script><script defer src="./replay.js"></script><script defer src="./client.js"></script><script defer src="./advice.js"></script><script defer src="./plan-demo.js"></script><script defer src="./orders.js"></script></head>
+<body>
+<header><div class="bar"><div class="brand"><svg width="42" height="36" viewBox="0 0 42 36" aria-hidden="true"><path fill="#fc5021" d="M0 32 12 4H21L9 32ZM13 32 25 4H34L22 32ZM26 32 33 16H42L35 32Z"/></svg>衡策 <span>HENGCE</span></div>
+<nav aria-label="工作台"><button data-tab="simple" class="active">省心建议</button><button data-tab="orders">交易计划</button><button data-tab="profile">风险评估</button><button data-tab="results">策略报告</button><button data-tab="market">行情数据</button></nav>
+<button class="guide" onclick="document.querySelector('dialog').showModal()">研究说明 ↗</button></div></header>
+<dialog><button onclick="this.parentNode.close()" style="float:right">关闭</button><h2>研究说明</h2><p>01　先留出应急资金，再定义能承受的回撤。每个方块约代表总金额的 1%，金额以数字为准。</p><p>02　系统根据仓位和查看频率生成四种候选配置，再用后半段独立行情检验选出的配置。</p><p>03　报告只保存在当前浏览器。请核对数据来源和截止日期，历史表现不代表未来收益。</p></dialog>
+<main><div id="msg" role="status"></div>
+<section id="simple">
+<div class="headline"><div><small>HENGCE　 /　省心建议</small><h1>这笔钱，怎么安排<span>？</span></h1></div></div>
+<div class="plain">
+<form id="quick">
+<h2>先说说你的情况</h2>
+<label>这次一共打算安排多少钱？（元）<input name="capital" required type="number" min="1" max="10000000000" placeholder="例如 100000"></label>
+<label>应急和确定要花的钱，要留多少？（元）<input name="reserve" required type="number" min="0" placeholder="例如 30000"></label>
+<label>最多能接受亏多少，不影响生活？（元）<input name="loss" required type="number" min="0" placeholder="例如 5000"></label>
+<label>剩下的钱，多久以后可能要用？<select name="when" required><option value="">请选择</option><option value="soon">一年内</option><option value="unsure">还不确定</option><option value="later">一年以后</option></select></label>
+<button class="primary">直接看建议　→</button>
+<p id="quickError" role="alert"></p>
+</form>
+<article id="advice" aria-live="polite" tabindex="-1"></article>
+</div></section>
+<section id="orders" hidden>
+<div class="headline"><div><small>HENGCE　 /　交易助手</small><h1>今日交易计划<span>.</span></h1></div><button id="planDemoBtn">查看历史示例 ↗</button></div>
+<div id="planStatus"></div>
+<div id="ticket" aria-live="polite"></div>
+<details id="book"><summary>我的持仓与现金　＋</summary>
+<form id="portfolio">
+<div class="fields">
+<label>可用于策略的现金（元，不含应急金）<input id="available" type="number" min="0" max="10000000000" step="0.01" required></label>
+<label>个股止损提醒（跌幅 %，选填）<input id="stopPct" type="number" min="0.01" max="100" step="0.01"></label>
+<label>个股止盈提醒（涨幅 %，选填）<input id="takePct" type="number" min="0.01" max="10000" step="0.01"></label>
+</div>
+<p>只填本策略的持仓，空仓可跳过。成交后手动更新股数、平均成交成本和可用现金。记录仅存在当前浏览器。</p>
+<div id="positions"></div>
+<button type="button" id="addStock">＋ 添加持仓</button>
+<button class="primary">保存并重新计算</button>
+<p id="bookNote" role="status"></p>
+</form></details>
+<details><summary>什么时候买，什么时候卖？</summary>
+<p>仅覆盖内置的 20 只 A 股。每月首个完整交易日收盘后重选，按设定频率调整目标。只有生成新权重时才计算调仓，按信号日收盘价估算，下一交易日开盘前复核，开盘即失效。跳空、停牌、涨跌停或无法卖出时请勿照搬数量。</p>
+<p>调出时计划清仓，超配时计划减仓。买入按 100 股整手取整，每笔预留 5 元，不动用待卖出的款项。未计滑点、税费和分红。止盈止损按收盘价与持仓成本比较，仅作提醒，未纳入回测。数据来自日线，不能保证成交或收益，需自行确认，不连接券商。</p></details>
+</section>
+<section id="profile" hidden><div class="headline"><div><small>01 / RISK STUDIO</small><h1>风险实验室<span>.</span></h1></div><div id="dataMode"></div></div>
+<div class="layout"><form id="form">
+<details name="stage" open><summary><b>01</b>资金规划<span></span></summary><div class="inputs"><label>规划总金额（元）<input name="capital" type="number" min="1" max="10000000000" value="100000" required></label><label>应急及确定支出（元）<input name="reserve" type="number" min="0" value="30000" required></label><input type="range" aria-label="预留比例" id="share" min="0" max="100" value="30"><div class="ends"><span>0%</span><output id="portion"></output><span>100%</span></div></div></details><details name="stage" ><summary><b>02</b>风险边界<span></span></summary><div class="inputs"><label>可承受的回撤（%）<input name="tolerance" type="number" min="0.1" max="100" step=".1" value="10" required></label><label>回撤衡量范围<select name="basis"><option value="total">全部资金，含预留现金</option><option value="strategy">只看参与策略的本金</option></select></label><label>股票总仓位上限（%）<input name="exposure" type="number" min="1" max="100" value="75" required></label><label>单股仓位上限（%）<input name="cap" type="number" min="1" max="100" value="30" required></label><label class="stress">接近容忍线时，你希望怎样规划初始风险？<select name="reaction"><option value="review">接受该波动，按填写的仓位上限检验</option><option value="reduce">更谨慎，从仓位上限的 75% 开始检验</option><option value="exit">优先保全资金，从仓位上限的 50% 开始检验</option></select></label></div></details><details name="stage" ><summary><b>03</b>策略设置<span></span></summary><div class="inputs"><label>研究策略<select name="model"><option value="dual">技术与量价 · Top 3</option><option value="five">五因子 · Top 5</option></select></label><label>我能查看组合的频率<select name="frequency"><option value="monthly">每月一次</option><option value="weekly">每周一次</option><option value="daily">每个交易日</option></select></label><label>预计持有期限<select name="months"><option value="3">3 个月</option><option value="6" selected>6 个月</option><option value="12">12 个月</option></select></label><label>画像名称<input name="name" maxlength="40" value="我的画像" required></label></div></details><button class="primary" id="run">生成策略报告 <span>⟶</span></button><button id="example" type="button">探索示例回测　↗</button></form>
+<aside><div class="key">可参与策略的本金 <span>FIG. 01　 /　资金分布</span></div>
+<div id="budget"></div>
+<svg id="blocks" viewBox="-275 -153 550 306" role="img" aria-label="资金分布图"></svg>
+<div id="allocation"></div>
+<div class="shock"><label for="shock">策略本金压力测试</label><output id="shockLabel"></output>
+<input type="range" id="shock" min="0" max="50" value="15" step="1">
+<div id="shockResult"></div></div>
+<div class="loss"><span id="basisLabel"></span><strong id="loss"></strong></div>
+<p id="scenario"></p></aside></div></section>
+<section id="results" hidden><div class="intro"><h1>策略报告</h1><p>移动指针或拖动时间轴，查看每天的累计盈亏。</p></div><label class="history">已保存的报告（生成时间 · 北京时间）<select id="history"></select></label><div id="pendingProfile" hidden><p class="calibration">画像已修改，下方仍是上次的结果。</p><button id="reassess" class="primary">用新画像重新评估</button></div><p id="reportInputs"></p><div id="replay"></div><div id="report">以上为示例，未保存到你的历史记录。设置风险实验室参数后，即可生成第一份报告。<br><button class="primary" onclick="tab('profile')">开始评估 →</button></div></section>
+<section id="market" hidden><div class="intro"><h1>数据来源</h1>
+<p>静态体验版优先使用本地缓存或内置历史快照，覆盖股票池 20 只股票与沪深 300。交易时段使用已收盘数据，也可以手动检查更新。</p></div>
+<div class="sheet"><p id="status" aria-live="polite"></p><button class="primary" id="updateMarket">尝试从浏览器更新日线</button>
+<details><summary>其他数据方式</summary><label>导入日线快照（JSON）<input type="file" id="snapshotFile" accept=".json,application/json"></label>
+<p><button id="resetData">切换回模拟行情</button></p></details></div></section>
+<footer>HENGCE　 /　 个人量化研究室　　　历史模拟仅供研究，不构成投资建议。</footer></main></body></html>
